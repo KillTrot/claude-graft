@@ -21,11 +21,11 @@ public static class Program
             .OnAfterInstallFastCallback(_ => Installed())
             .OnBeforeUninstallFastCallback(_ => Uninstalling())
             .Run();
-        // Updated by a Graft at Idle, this one starts at Idle too, and so would the relay, which outlives a restart.
+        // High keeps Graft usable on a busy PC, and clears an inherited Idle. Windows starts its children at Normal.
         try
         {
             using var self = System.Diagnostics.Process.GetCurrentProcess();
-            self.PriorityClass = System.Diagnostics.ProcessPriorityClass.Normal;
+            self.PriorityClass = System.Diagnostics.ProcessPriorityClass.High;
         }
         catch { }
         RegisterLinks();

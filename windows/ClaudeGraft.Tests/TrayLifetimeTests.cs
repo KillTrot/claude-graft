@@ -89,9 +89,9 @@ public class TrayLifetimeTests
         Assert.DoesNotContain("ForceCreate()", app);
     }
 
-    [Fact(DisplayName = "Graft started at Idle returns to normal priority before it opens a link or its window")]
-    public void NormalPriorityFromTheStart() =>
-        InOrder(AppSource("Program.cs"), "VelopackApp.Build()", "self.PriorityClass = System.Diagnostics.ProcessPriorityClass.Normal;",
+    [Fact(DisplayName = "Graft raises itself to high priority before it opens a link or its window")]
+    public void HighPriorityFromTheStart() =>
+        InOrder(AppSource("Program.cs"), "VelopackApp.Build()", "self.PriorityClass = System.Diagnostics.ProcessPriorityClass.High;",
             "\"--open-link\"", "new Mutex(");
 
     private static void InOrder(string source, params string[] steps)
